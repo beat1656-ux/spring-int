@@ -1,6 +1,7 @@
 package kr.zone.minus.spring_int.config;
 
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.annotation.ServiceActivator;
@@ -17,11 +18,14 @@ import java.util.UUID;
 @Configuration
 public class MqttConfig {
 
+    @Value("${mqtt.port}")
+    private int mqttPort;
+
     @Bean
     public MessageProducer mqttInbound() {
         MqttPahoMessageDrivenChannelAdapter adapter =
                 new MqttPahoMessageDrivenChannelAdapter(
-                        "tcp://localhost:1883",
+                        "tcp://localhost:%d".formatted(mqttPort),
                         UUID.randomUUID().toString(),
                         "spring-int/#");
         adapter.setCompletionTimeout(5000L);
@@ -35,7 +39,7 @@ public class MqttConfig {
     public MqttPahoClientFactory mqttClientFactory() {
         DefaultMqttPahoClientFactory factory = new DefaultMqttPahoClientFactory();
         MqttConnectOptions options = new MqttConnectOptions();
-        options.setServerURIs(new String[]{"tcp://localhost:1883"});
+        options.setServerURIs(new String[]{"tcp://localhost:%d".formatted(mqttPort)});
 //        options.setUserName("username");
 //        options.setPassword("password".toCharArray());
         // keepAlive

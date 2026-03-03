@@ -43,8 +43,8 @@ public class SpringIntConfig {
     @ServiceActivator(inputChannel = "scriptChannel")
     public MessageProcessor scriptHandler() {
         return Scripts
-//                .processor("classpath:scripts/script.js")
-                .processor("file:C:\\Users\\SangguiSim\\IdeaProjects\\spring-int\\src\\main\\resources\\scripts\\script.js")
+                .processor("classpath:scripts/script.js")
+//                .processor("file:C:\\Users\\SangguiSim\\IdeaProjects\\spring-int\\src\\main\\resources\\scripts\\script.js")
                 .variables(Map.of("$context", context, "$log", LoggerFactory.getLogger("ScriptLogger")))
                 .refreshCheckDelay(10_000L).getObject();
     }
